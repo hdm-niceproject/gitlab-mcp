@@ -2,6 +2,7 @@ export { initGitLabClient, getClient, type Tool } from './shared.js';
 export declare const gitlabTools: {
     gitlab_search_projects: import("./shared.js").Tool;
     gitlab_get_project: import("./shared.js").Tool;
+    gitlab_fork_project: import("./shared.js").Tool;
     gitlab_list_pipelines: import("./shared.js").Tool;
     gitlab_get_pipeline: import("./shared.js").Tool;
     gitlab_get_job_log: import("./shared.js").Tool;

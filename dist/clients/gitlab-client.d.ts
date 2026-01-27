@@ -6,6 +6,11 @@ export declare class GitLabClient {
     private request;
     searchProjects(search?: string, limit?: number): Promise<GitLabProject[]>;
     getProject(projectId: string | number): Promise<GitLabProject>;
+    forkProject(projectId: string | number, options?: {
+        namespace?: string;
+        name?: string;
+        path?: string;
+    }): Promise<GitLabProject>;
     listPipelines(projectId: string | number, options?: {
         ref?: string;
         status?: string;
