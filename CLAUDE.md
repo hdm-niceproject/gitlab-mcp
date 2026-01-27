@@ -8,13 +8,14 @@ MCP server for GitLab integration. Provides access to pipelines, test reports, m
 **Auth**: Personal Access Token (PAT)
 **API**: GitLab REST API v4
 
-## MCP Tools (13 total)
+## MCP Tools (14 total)
 
-### Projects (2)
+### Projects (3)
 | Tool | Purpose |
 |------|---------|
 | `gitlab_search_projects` | Search projects by name |
 | `gitlab_get_project` | Get project details |
+| `gitlab_fork_project` | Fork project to different namespace |
 
 ### Pipelines & Jobs (3)
 | Tool | Purpose |
@@ -124,6 +125,11 @@ gitlab_list_commits projectId="group/project" since="2024-01-01"
 ### Review MR Changes
 ```
 gitlab_get_merge_request projectId="group/project" mrIid=42 includeChanges=true
+```
+
+### Fork Project
+```
+gitlab_fork_project projectId="source/group/project" namespace="NiceProjectQA" name="new-name"
 ```
 
 ## Tech Stack

@@ -88,6 +88,24 @@ export class GitLabClient {
     return this.request<GitLabProject>('GET', `/projects/${encodedId}`);
   }
 
+  async forkProject(
+    projectId: string | number,
+    options: {
+      namespace?: string;
+      name?: string;
+      path?: string;
+    } = {}
+  ): Promise<GitLabProject> {
+    const encodedId = encodeURIComponent(String(projectId));
+    const body: Record<string, string> = {};
+
+    if (options.namespace) body.namespace_path = options.namespace;
+    if (options.name) body.name = options.name;
+    if (options.path) body.path = options.path;
+
+    return this.request<GitLabProject>('POST', `/projects/${encodedId}/fork`, body);
+  }
+
   // ==================== PIPELINES ====================
 
   async listPipelines(

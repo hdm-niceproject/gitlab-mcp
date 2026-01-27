@@ -3,6 +3,7 @@ export { initGitLabClient, getClient, type Tool } from './shared.js';
 // Import all tools
 import { gitlab_search_projects } from './gitlab_search_projects.js';
 import { gitlab_get_project } from './gitlab_get_project.js';
+import { gitlab_fork_project } from './gitlab_fork_project.js';
 import { gitlab_list_pipelines } from './gitlab_list_pipelines.js';
 import { gitlab_get_pipeline } from './gitlab_get_pipeline.js';
 import { gitlab_get_job_log } from './gitlab_get_job_log.js';
@@ -20,6 +21,7 @@ export const gitlabTools = {
   // Projects
   gitlab_search_projects,
   gitlab_get_project,
+  gitlab_fork_project,
   // Pipelines
   gitlab_list_pipelines,
   gitlab_get_pipeline,
