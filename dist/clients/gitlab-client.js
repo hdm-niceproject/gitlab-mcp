@@ -108,6 +108,42 @@ export class GitLabClient {
         }
         return response.text();
     }
+    // ==================== PIPELINE / JOB CONTROL ====================
+    async cancelPipeline(projectId, pipelineId) {
+        const encodedId = encodeURIComponent(String(projectId));
+        return this.request('POST', `/projects/${encodedId}/pipelines/${pipelineId}/cancel`);
+    }
+    async retryPipeline(projectId, pipelineId) {
+        const encodedId = encodeURIComponent(String(projectId));
+        return this.request('POST', `/projects/${encodedId}/pipelines/${pipelineId}/retry`);
+    }
+    async cancelJob(projectId, jobId) {
+        const encodedId = encodeURIComponent(String(projectId));
+        return this.request('POST', `/projects/${encodedId}/jobs/${jobId}/cancel`);
+    }
+    async retryJob(projectId, jobId) {
+        const encodedId = encodeURIComponent(String(projectId));
+        return this.request('POST', `/projects/${encodedId}/jobs/${jobId}/retry`);
+    }
+    /**
+     * Downloads the artifacts archive of a job (or one file of it) and returns the bytes.
+     * The token never leaves this process; callers get the file, not the credentials.
+     */
+    async downloadJobArtifacts(projectId, jobId, artifactPath) {
+        const encodedId = encodeURIComponent(String(projectId));
+        const suffix = artifactPath
+            ? `/artifacts/${artifactPath.split('/').map(encodeURIComponent).join('/')}`
+            : '/artifacts';
+        const url = `${this.baseUrl}/api/v4/projects/${encodedId}/jobs/${jobId}${suffix}`;
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: { 'PRIVATE-TOKEN': this.headers['PRIVATE-TOKEN'] },
+        });
+        if (!response.ok) {
+            throw new Error(`GitLab API error ${response.status}: ${await response.text()}`);
+        }
+        return Buffer.from(await response.arrayBuffer());
+    }
     // ==================== TEST REPORTS ====================
     async getTestReport(projectId, pipelineId) {
         const encodedId = encodeURIComponent(String(projectId));
