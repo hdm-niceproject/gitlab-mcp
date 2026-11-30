@@ -193,6 +193,11 @@ export class GitLabClient {
     return this.request<GitLabPipeline>('POST', `/projects/${encodedId}/pipelines/${pipelineId}/retry`);
   }
 
+  async createPipeline(projectId: string | number, ref: string): Promise<GitLabPipeline> {
+    const encodedId = encodeURIComponent(String(projectId));
+    return this.request<GitLabPipeline>('POST', `/projects/${encodedId}/pipeline?ref=${encodeURIComponent(ref)}`);
+  }
+
   async cancelJob(projectId: string | number, jobId: number): Promise<GitLabJob> {
     const encodedId = encodeURIComponent(String(projectId));
     return this.request<GitLabJob>('POST', `/projects/${encodedId}/jobs/${jobId}/cancel`);
@@ -201,6 +206,11 @@ export class GitLabClient {
   async retryJob(projectId: string | number, jobId: number): Promise<GitLabJob> {
     const encodedId = encodeURIComponent(String(projectId));
     return this.request<GitLabJob>('POST', `/projects/${encodedId}/jobs/${jobId}/retry`);
+  }
+
+  async playJob(projectId: string | number, jobId: number): Promise<GitLabJob> {
+    const encodedId = encodeURIComponent(String(projectId));
+    return this.request<GitLabJob>('POST', `/projects/${encodedId}/jobs/${jobId}/play`);
   }
 
   /**

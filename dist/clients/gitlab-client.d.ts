@@ -21,8 +21,10 @@ export declare class GitLabClient {
     getJobLog(projectId: string | number, jobId: number): Promise<string>;
     cancelPipeline(projectId: string | number, pipelineId: number): Promise<GitLabPipeline>;
     retryPipeline(projectId: string | number, pipelineId: number): Promise<GitLabPipeline>;
+    createPipeline(projectId: string | number, ref: string): Promise<GitLabPipeline>;
     cancelJob(projectId: string | number, jobId: number): Promise<GitLabJob>;
     retryJob(projectId: string | number, jobId: number): Promise<GitLabJob>;
+    playJob(projectId: string | number, jobId: number): Promise<GitLabJob>;
     /**
      * Downloads the artifacts archive of a job (or one file of it) and returns the bytes.
      * The token never leaves this process; callers get the file, not the credentials.

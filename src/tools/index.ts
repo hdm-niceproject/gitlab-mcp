@@ -8,10 +8,12 @@ import { gitlab_list_pipelines } from './gitlab_list_pipelines.js';
 import { gitlab_get_pipeline } from './gitlab_get_pipeline.js';
 import { gitlab_get_job_log } from './gitlab_get_job_log.js';
 import {
+  gitlab_create_pipeline,
   gitlab_cancel_pipeline,
   gitlab_retry_pipeline,
   gitlab_cancel_job,
   gitlab_retry_job,
+  gitlab_play_job,
   gitlab_download_job_artifacts,
 } from './gitlab_pipeline_control.js';
 import { gitlab_list_test_reports } from './gitlab_list_test_reports.js';
@@ -33,10 +35,12 @@ export const gitlabTools = {
   gitlab_list_pipelines,
   gitlab_get_pipeline,
   gitlab_get_job_log,
+  gitlab_create_pipeline,
   gitlab_cancel_pipeline,
   gitlab_retry_pipeline,
   gitlab_cancel_job,
   gitlab_retry_job,
+  gitlab_play_job,
   gitlab_download_job_artifacts,
   // Test Reports
   gitlab_list_test_reports,

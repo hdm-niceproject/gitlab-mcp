@@ -6,6 +6,25 @@ const projectIdProp = { type: 'string', description: 'Project ID or full path' }
 function ok(payload) {
     return { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }] };
 }
+export const gitlab_create_pipeline = {
+    name: 'gitlab_create_pipeline',
+    description: 'Start a new pipeline on a branch or tag without a commit (like "Run pipeline" in the web UI). Needs a token with the api scope. ' +
+        'On a shared test org check first that no other pipeline is running.',
+    inputSchema: {
+        type: 'object',
+        properties: { projectId: projectIdProp, ref: { type: 'string', description: 'Branch or tag name' } },
+        required: ['projectId', 'ref'],
+    },
+    handler: async (args) => {
+        try {
+            const pipeline = await getClient().createPipeline(args.projectId, args.ref);
+            return ok({ id: pipeline.id, status: pipeline.status, ref: pipeline.ref, webUrl: pipeline.web_url });
+        }
+        catch (error) {
+            return formatError(error);
+        }
+    },
+};
 export const gitlab_cancel_pipeline = {
     name: 'gitlab_cancel_pipeline',
     description: 'Cancel a running pipeline (all its running and pending jobs). Needs a token with the api scope. ' +
@@ -106,6 +125,24 @@ export const gitlab_download_job_artifacts = {
             const saved = join(outDir, fileName);
             writeFileSync(saved, data);
             return ok({ jobId, savedTo: saved, bytes: data.length });
+        }
+        catch (error) {
+            return formatError(error);
+        }
+    },
+};
+export const gitlab_play_job = {
+    name: 'gitlab_play_job',
+    description: 'Start a manual job (a job with when: manual that is waiting in its stage). Needs a token with the api scope.',
+    inputSchema: {
+        type: 'object',
+        properties: { projectId: projectIdProp, jobId: { type: 'number', description: 'Job ID of the manual job' } },
+        required: ['projectId', 'jobId'],
+    },
+    handler: async (args) => {
+        try {
+            const job = await getClient().playJob(args.projectId, args.jobId);
+            return ok({ id: job.id, name: job.name, status: job.status });
         }
         catch (error) {
             return formatError(error);

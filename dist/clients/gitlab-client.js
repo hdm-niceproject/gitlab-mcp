@@ -117,6 +117,10 @@ export class GitLabClient {
         const encodedId = encodeURIComponent(String(projectId));
         return this.request('POST', `/projects/${encodedId}/pipelines/${pipelineId}/retry`);
     }
+    async createPipeline(projectId, ref) {
+        const encodedId = encodeURIComponent(String(projectId));
+        return this.request('POST', `/projects/${encodedId}/pipeline?ref=${encodeURIComponent(ref)}`);
+    }
     async cancelJob(projectId, jobId) {
         const encodedId = encodeURIComponent(String(projectId));
         return this.request('POST', `/projects/${encodedId}/jobs/${jobId}/cancel`);
@@ -124,6 +128,10 @@ export class GitLabClient {
     async retryJob(projectId, jobId) {
         const encodedId = encodeURIComponent(String(projectId));
         return this.request('POST', `/projects/${encodedId}/jobs/${jobId}/retry`);
+    }
+    async playJob(projectId, jobId) {
+        const encodedId = encodeURIComponent(String(projectId));
+        return this.request('POST', `/projects/${encodedId}/jobs/${jobId}/play`);
     }
     /**
      * Downloads the artifacts archive of a job (or one file of it) and returns the bytes.
