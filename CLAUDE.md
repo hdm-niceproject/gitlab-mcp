@@ -8,7 +8,7 @@ MCP server for GitLab integration. Provides access to pipelines, test reports, m
 **Auth**: Personal Access Token (PAT)
 **API**: GitLab REST API v4
 
-## MCP Tools (20 total)
+## MCP Tools (24 total)
 
 ### Projects (3)
 | Tool | Purpose |
@@ -28,6 +28,12 @@ MCP server for GitLab integration. Provides access to pipelines, test reports, m
 | `gitlab_create_pipeline` | Start a pipeline on a branch without a commit (token needs `api` scope) |
 | `gitlab_play_job` | Start a manual job (token needs `api` scope) |
 | `gitlab_download_job_artifacts` | Save a job's artifacts archive (or one file) to a local folder |
+
+### Pipeline Schedules (4)
+| Tool | Purpose |
+|------|---------|
+| `gitlab_list_schedules` | List the pipeline schedules of a project (cron, timezone, next run, owner, last pipeline) |
+| `gitlab_create_schedule` / `gitlab_update_schedule` / `gitlab_delete_schedule` | Create, change (including pausing with `active: false`) or delete a schedule (token needs `api` scope) |
 
 ### Test Reports (2)
 | Tool | Purpose |

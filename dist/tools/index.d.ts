@@ -13,6 +13,10 @@ export declare const gitlabTools: {
     gitlab_retry_job: import("./shared.js").Tool;
     gitlab_play_job: import("./shared.js").Tool;
     gitlab_download_job_artifacts: import("./shared.js").Tool;
+    gitlab_list_schedules: import("./shared.js").Tool;
+    gitlab_create_schedule: import("./shared.js").Tool;
+    gitlab_update_schedule: import("./shared.js").Tool;
+    gitlab_delete_schedule: import("./shared.js").Tool;
     gitlab_list_test_reports: import("./shared.js").Tool;
     gitlab_get_test_report: import("./shared.js").Tool;
     gitlab_list_merge_requests: import("./shared.js").Tool;

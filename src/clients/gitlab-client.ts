@@ -2,6 +2,7 @@ import type {
   GitLabConfig,
   GitLabProject,
   GitLabPipeline,
+  GitLabSchedule,
   GitLabPipelineDetail,
   GitLabJob,
   GitLabTestReport,
@@ -193,9 +194,17 @@ export class GitLabClient {
     return this.request<GitLabPipeline>('POST', `/projects/${encodedId}/pipelines/${pipelineId}/retry`);
   }
 
-  async createPipeline(projectId: string | number, ref: string): Promise<GitLabPipeline> {
+  async createPipeline(
+    projectId: string | number,
+    ref: string,
+    variables?: Record<string, string>
+  ): Promise<GitLabPipeline> {
     const encodedId = encodeURIComponent(String(projectId));
-    return this.request<GitLabPipeline>('POST', `/projects/${encodedId}/pipeline?ref=${encodeURIComponent(ref)}`);
+    const body = {
+      ref,
+      variables: Object.entries(variables ?? {}).map(([key, value]) => ({ key, value, variable_type: 'env_var' })),
+    };
+    return this.request<GitLabPipeline>('POST', `/projects/${encodedId}/pipeline`, body);
   }
 
   async cancelJob(projectId: string | number, jobId: number): Promise<GitLabJob> {
@@ -211,6 +220,35 @@ export class GitLabClient {
   async playJob(projectId: string | number, jobId: number): Promise<GitLabJob> {
     const encodedId = encodeURIComponent(String(projectId));
     return this.request<GitLabJob>('POST', `/projects/${encodedId}/jobs/${jobId}/play`);
+  }
+
+  // ==================== PIPELINE SCHEDULES ====================
+
+  async listSchedules(projectId: string | number): Promise<GitLabSchedule[]> {
+    const encodedId = encodeURIComponent(String(projectId));
+    return this.request<GitLabSchedule[]>('GET', `/projects/${encodedId}/pipeline_schedules?per_page=100`);
+  }
+
+  async createSchedule(
+    projectId: string | number,
+    body: { description: string; ref: string; cron: string; cron_timezone?: string; active?: boolean }
+  ): Promise<GitLabSchedule> {
+    const encodedId = encodeURIComponent(String(projectId));
+    return this.request<GitLabSchedule>('POST', `/projects/${encodedId}/pipeline_schedules`, body);
+  }
+
+  async updateSchedule(
+    projectId: string | number,
+    scheduleId: number,
+    body: { description?: string; ref?: string; cron?: string; cron_timezone?: string; active?: boolean }
+  ): Promise<GitLabSchedule> {
+    const encodedId = encodeURIComponent(String(projectId));
+    return this.request<GitLabSchedule>('PUT', `/projects/${encodedId}/pipeline_schedules/${scheduleId}`, body);
+  }
+
+  async deleteSchedule(projectId: string | number, scheduleId: number): Promise<void> {
+    const encodedId = encodeURIComponent(String(projectId));
+    await this.request<unknown>('DELETE', `/projects/${encodedId}/pipeline_schedules/${scheduleId}`);
   }
 
   /**

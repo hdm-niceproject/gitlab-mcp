@@ -117,9 +117,13 @@ export class GitLabClient {
         const encodedId = encodeURIComponent(String(projectId));
         return this.request('POST', `/projects/${encodedId}/pipelines/${pipelineId}/retry`);
     }
-    async createPipeline(projectId, ref) {
+    async createPipeline(projectId, ref, variables) {
         const encodedId = encodeURIComponent(String(projectId));
-        return this.request('POST', `/projects/${encodedId}/pipeline?ref=${encodeURIComponent(ref)}`);
+        const body = {
+            ref,
+            variables: Object.entries(variables ?? {}).map(([key, value]) => ({ key, value, variable_type: 'env_var' })),
+        };
+        return this.request('POST', `/projects/${encodedId}/pipeline`, body);
     }
     async cancelJob(projectId, jobId) {
         const encodedId = encodeURIComponent(String(projectId));
@@ -132,6 +136,23 @@ export class GitLabClient {
     async playJob(projectId, jobId) {
         const encodedId = encodeURIComponent(String(projectId));
         return this.request('POST', `/projects/${encodedId}/jobs/${jobId}/play`);
+    }
+    // ==================== PIPELINE SCHEDULES ====================
+    async listSchedules(projectId) {
+        const encodedId = encodeURIComponent(String(projectId));
+        return this.request('GET', `/projects/${encodedId}/pipeline_schedules?per_page=100`);
+    }
+    async createSchedule(projectId, body) {
+        const encodedId = encodeURIComponent(String(projectId));
+        return this.request('POST', `/projects/${encodedId}/pipeline_schedules`, body);
+    }
+    async updateSchedule(projectId, scheduleId, body) {
+        const encodedId = encodeURIComponent(String(projectId));
+        return this.request('PUT', `/projects/${encodedId}/pipeline_schedules/${scheduleId}`, body);
+    }
+    async deleteSchedule(projectId, scheduleId) {
+        const encodedId = encodeURIComponent(String(projectId));
+        await this.request('DELETE', `/projects/${encodedId}/pipeline_schedules/${scheduleId}`);
     }
     /**
      * Downloads the artifacts archive of a job (or one file of it) and returns the bytes.

@@ -1,4 +1,4 @@
-import type { GitLabConfig, GitLabProject, GitLabPipeline, GitLabPipelineDetail, GitLabJob, GitLabTestReport, GitLabMergeRequest, GitLabCommit, GitLabCommitDetail, GitLabBranch, GitLabDiff, GitLabSearchResult } from '../types/index.js';
+import type { GitLabConfig, GitLabProject, GitLabPipeline, GitLabSchedule, GitLabPipelineDetail, GitLabJob, GitLabTestReport, GitLabMergeRequest, GitLabCommit, GitLabCommitDetail, GitLabBranch, GitLabDiff, GitLabSearchResult } from '../types/index.js';
 export declare class GitLabClient {
     private baseUrl;
     private headers;
@@ -21,10 +21,26 @@ export declare class GitLabClient {
     getJobLog(projectId: string | number, jobId: number): Promise<string>;
     cancelPipeline(projectId: string | number, pipelineId: number): Promise<GitLabPipeline>;
     retryPipeline(projectId: string | number, pipelineId: number): Promise<GitLabPipeline>;
-    createPipeline(projectId: string | number, ref: string): Promise<GitLabPipeline>;
+    createPipeline(projectId: string | number, ref: string, variables?: Record<string, string>): Promise<GitLabPipeline>;
     cancelJob(projectId: string | number, jobId: number): Promise<GitLabJob>;
     retryJob(projectId: string | number, jobId: number): Promise<GitLabJob>;
     playJob(projectId: string | number, jobId: number): Promise<GitLabJob>;
+    listSchedules(projectId: string | number): Promise<GitLabSchedule[]>;
+    createSchedule(projectId: string | number, body: {
+        description: string;
+        ref: string;
+        cron: string;
+        cron_timezone?: string;
+        active?: boolean;
+    }): Promise<GitLabSchedule>;
+    updateSchedule(projectId: string | number, scheduleId: number, body: {
+        description?: string;
+        ref?: string;
+        cron?: string;
+        cron_timezone?: string;
+        active?: boolean;
+    }): Promise<GitLabSchedule>;
+    deleteSchedule(projectId: string | number, scheduleId: number): Promise<void>;
     /**
      * Downloads the artifacts archive of a job (or one file of it) and returns the bytes.
      * The token never leaves this process; callers get the file, not the credentials.

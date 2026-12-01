@@ -186,4 +186,24 @@ export interface GitLabSearchResult {
     startline: number;
     project_id: number;
 }
+export interface GitLabSchedule {
+    id: number;
+    description: string;
+    ref: string;
+    cron: string;
+    cron_timezone: string;
+    next_run_at: string;
+    active: boolean;
+    created_at: string;
+    updated_at: string;
+    owner?: {
+        name: string;
+        username: string;
+    };
+    last_pipeline?: {
+        id: number;
+        status: string;
+        web_url: string;
+    } | null;
+}
 //# sourceMappingURL=index.d.ts.map

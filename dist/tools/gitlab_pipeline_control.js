@@ -9,15 +9,23 @@ function ok(payload) {
 export const gitlab_create_pipeline = {
     name: 'gitlab_create_pipeline',
     description: 'Start a new pipeline on a branch or tag without a commit (like "Run pipeline" in the web UI). Needs a token with the api scope. ' +
-        'On a shared test org check first that no other pipeline is running.',
+        'Optional variables ({NAME: "value"}) are passed to the pipeline. On a shared test org check first that no other pipeline is running.',
     inputSchema: {
         type: 'object',
-        properties: { projectId: projectIdProp, ref: { type: 'string', description: 'Branch or tag name' } },
+        properties: {
+            projectId: projectIdProp,
+            ref: { type: 'string', description: 'Branch or tag name' },
+            variables: {
+                type: 'object',
+                description: 'Pipeline variables as {NAME: "value"}, e.g. {"POPULATE_ONLY": "true"} (values are strings)',
+                additionalProperties: { type: 'string' },
+            },
+        },
         required: ['projectId', 'ref'],
     },
     handler: async (args) => {
         try {
-            const pipeline = await getClient().createPipeline(args.projectId, args.ref);
+            const pipeline = await getClient().createPipeline(args.projectId, args.ref, args.variables);
             return ok({ id: pipeline.id, status: pipeline.status, ref: pipeline.ref, webUrl: pipeline.web_url });
         }
         catch (error) {
